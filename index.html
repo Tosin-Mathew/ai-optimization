@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Pricing Cards</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c3e50;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #7f8c8d;
+        }
+        
+        .pricing-card {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: center;
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .pricing-card.popular {
+            position: relative;
+            border: 2px solid #3498db;
+        }
+        
+        .popular-tag {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            color: #7f8c8d;
+        }
+        
+        .features {
+            list-style: none;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .features li i {
+            color: #2ecc71;
+            margin-right: 10px;
+        }
+        
+        .btn {
+            background: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: scale(1.05);
+        }
+        
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        .pricing-card.secondary .btn {
+            background: #2ecc71;
+        }
+        
+        .pricing-card.secondary .btn:hover {
+            background: #27ae60;
+        }
+        
+        .pricing-card.third .btn {
+            background: #9b59b6;
+        }
+        
+        .pricing-card.third .btn:hover {
+            background: #8e44ad;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .pricing-card {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Choose Your Plan</h1>
+        <p>Select the perfect plan for your needs. All plans include a 14-day free trial.</p>
+    </div>
+    
+    <div class="container">
+        <div class="pricing-card">
+            <h2 class="title">Basic Plan</h2>
+            <p class="price">$9.99 <span>/month</span></p>
+            
+            <ul class="features">
+                <li><i class="fas fa-check"></i> 1 GB Storage</li>
+                <li><i class="fas fa-check"></i> Basic Support</li>
+                <li><i class="fas fa-check"></i> All Core Features</li>
+                <li><i class="fas fa-times"></i> Advanced Analytics</li>
+                <li><i class="fas fa-times"></i> 24/7 Priority Support</li>
+            </ul>
+            
+            <button class="btn">Start Trial</button>
+        </div>
+        
+        <div class="pricing-card popular">
+            <div class="popular-tag">MOST POPULAR</div>
+            <h2 class="title">Pro Plan</h2>
+            <p class="price">$19.99 <span>/month</span></p>
+            
+            <ul class="features">
+                <li><i class="fas fa-check"></i> 10 GB Storage</li>
+                <li><i class="fas fa-check"></i> Priority Support</li>
+                <li><i class="fas fa-check"></i> All Core Features</li>
+                <li><i class="fas fa-check"></i> Advanced Analytics</li>
+                <li><i class="fas fa-times"></i> 24/7 Priority Support</li>
+            </ul>
+            
+            <button class="btn">Start Trial</button>
+        </div>
+        
+        <div class="pricing-card third">
+            <h2 class="title">Enterprise</h2>
+            <p class="price">$49.99 <span>/month</span></p>
+            
+            <ul class="features">
+                <li><i class="fas fa-check"></i> Unlimited Storage</li>
+                <li><i class="fas fa-check"></i> 24/7 Priority Support</li>
+                <li><i class="fas fa-check"></i> All Core Features</li>
+                <li><i class="fas fa-check"></i> Advanced Analytics</li>
+                <li><i class="fas fa-check"></i> Custom Solutions</li>
+            </ul>
+            
+            <button class="btn">Start Trial</button>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript to handle button clicks
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const plan = this.parentElement.querySelector('.title').textContent;
+                alert(`You've selected the ${plan}! Redirecting to signup...`);
+                // In a real application, you would redirect to a signup page
+            });
+        });
+    </script>
+</body>
+</html>
